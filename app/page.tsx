@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { WaitlistModal } from "@/components/WaitlistModal";
 import { motion, AnimatePresence } from "framer-motion";
 
 // ---- SVG LOGO COMPONENT ----
@@ -22,6 +23,7 @@ const SentinelLogo = ({ size = 32 }) => (
 export default function SentinelLanding() {
   const [selectedMode, setSelectedMode] = useState(0);
   const [hoveredFeature, setHoveredFeature] = useState<number | null>(null);
+  const [isWaitlistModalOpen, setIsWaitlistModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-950 via-indigo-950 to-slate-900 text-white overflow-x-hidden">
@@ -74,7 +76,7 @@ export default function SentinelLanding() {
               {item}
             </motion.span>
           ))}
-          <Button size="sm" className="rounded-xl bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 border-0">
+          <Button size="sm" className="rounded-xl bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 border-0" onClick={() => setIsWaitlistModalOpen(true)}>
             Join Waitlist
           </Button>
         </div>
@@ -107,7 +109,7 @@ export default function SentinelLanding() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mb-6 sm:mb-8">
-              <Button className="rounded-xl px-6 sm:px-8 py-4 sm:py-6 text-sm sm:text-lg bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 border-0 shadow-lg shadow-orange-500/50">
+              <Button className="rounded-xl px-6 sm:px-8 py-4 sm:py-6 text-sm sm:text-lg bg-linear-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 border-0 shadow-lg shadow-orange-500/50" onClick={() => setIsWaitlistModalOpen(true)}>
                 Join Early Access
               </Button>
               <Button variant="outline" className="rounded-xl px-6 sm:px-8 py-4 sm:py-6 text-sm sm:text-lg border-2 border-amber-500/50 hover:bg-amber-500/10">
@@ -840,6 +842,8 @@ export default function SentinelLanding() {
           </div>
         </div>
       </footer>
-    </div>
+
+      {/* Waitlist Modal */}
+      <WaitlistModal isOpen={isWaitlistModalOpen} onClose={() => setIsWaitlistModalOpen(false)} />    </div>
   );
 }
